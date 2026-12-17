@@ -179,7 +179,8 @@ h2 {
 .profile-photo {
   width: 100%;
   max-width: 100%;
-  aspect-ratio: 1;
+  height: auto;
+  aspect-ratio: 2907 / 2514;
   object-fit: cover;
   border-radius: 14px;
   display: block;
