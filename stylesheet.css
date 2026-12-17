@@ -186,8 +186,12 @@ h2 {
   display: block;
 }
 
+.profile-photo[src="images/emnlp-2025-oral.jpg"] {
+  object-position: center 56%;
+}
+
 .profile-card {
-  width: 90%;
+  width: 100%;
   margin: 0 auto;
   transform: translateY(20px);
 }
@@ -734,13 +738,13 @@ body.dark-mode .paperthumb {
   }
 
   .profile-photo {
-    max-width: 220px;
+    max-width: 250px;
     margin: 0;
   }
 
   .profile-card {
     width: 90%;
-    max-width: 220px;
+    max-width: 250px;
     margin: 0 auto;
     transform: none;
   }
