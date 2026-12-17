@@ -165,14 +165,14 @@ h2 {
 
 .intro-photo {
   padding: 2.5%;
-  width: 37%;
-  max-width: 37%;
+  width: 40%;
+  max-width: 40%;
   vertical-align: middle;
 }
 
 .intro-copy {
   padding: 2.5%;
-  width: 63%;
+  width: 60%;
   vertical-align: middle;
 }
 
@@ -738,13 +738,13 @@ body.dark-mode .paperthumb {
   }
 
   .profile-photo {
-    max-width: 250px;
+    max-width: 265px;
     margin: 0;
   }
 
   .profile-card {
     width: 90%;
-    max-width: 250px;
+    max-width: 265px;
     margin: 0 auto;
     transform: none;
   }
