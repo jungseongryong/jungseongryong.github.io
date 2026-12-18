@@ -462,6 +462,28 @@ body.dark-mode .research-journey {
   margin-top: 20px;
 }
 
+.edu-item-with-logo {
+  position: relative;
+  min-height: 100px;
+}
+
+.edu-item-with-logo .edu-list {
+  padding-right: 90px;
+}
+
+.edu-logo {
+  position: absolute;
+  top: 27px;
+  right: 0;
+  width: 68px;
+  height: 68px;
+  padding: 5px;
+  box-sizing: border-box;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 6px;
+}
+
 .edu-header {
   display: flex;
   justify-content: space-between;
