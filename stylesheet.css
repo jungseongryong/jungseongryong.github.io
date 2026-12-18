@@ -426,11 +426,11 @@ body.dark-mode .research-journey {
 
   .journey-org,
   .journey-date {
-    font-size: clamp(7px, 1.45cqw, 10px);
+    font-size: clamp(9px, 1.45cqw, 10px);
   }
 
   .journey-role {
-    font-size: clamp(8px, 1.84cqw, 12px);
+    font-size: clamp(10px, 1.84cqw, 12px);
   }
 
   .journey-end .journey-role {
