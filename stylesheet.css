@@ -484,11 +484,6 @@ body.dark-mode .research-journey {
   border-radius: 6px;
 }
 
-.edu-logo-tmu {
-  object-fit: none;
-  object-position: left 8px center;
-}
-
 .edu-logo-dmt {
   background-image: url("images/dmt-labs-logo.png");
   background-repeat: no-repeat;
