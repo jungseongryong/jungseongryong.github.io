@@ -489,6 +489,13 @@ body.dark-mode .research-journey {
   object-position: left 8px center;
 }
 
+.edu-logo-dmt {
+  background-image: url("images/dmt-labs-logo.png");
+  background-repeat: no-repeat;
+  background-position: left -6px center;
+  background-size: 175px auto;
+}
+
 .edu-header {
   display: flex;
   justify-content: space-between;
