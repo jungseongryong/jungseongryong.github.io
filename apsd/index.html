@@ -43,12 +43,16 @@
     .figure.no-shadow img { border-color: #ddd; border-radius: 4px; box-shadow: none; }
     .figure img.wide { width: 100%; }
     .figure.compact-figure img { width: 78%; max-width: 720px; }
+    #motivation .figure a, #insight .figure a { display: block; cursor: zoom-in; }
+    #motivation .figure img, #insight .figure img { display: block; margin: auto; }
+    #motivation .comparison img { border: 0; box-shadow: none; }
+    #motivation .figure, #insight .figure { margin: 20px 0; }
+    #insight .figure { margin-bottom: 0; }
     .experiment-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 22px 0 30px; }
     .experiment-figures img { display: block; width: 100%; height: auto; border: 1px solid #e8e8e8; border-radius: 8px; }
     .experiment-figures p { margin: 8px 0 0; color: #666; font-size: 13.5px; line-height: 1.6; }
     .experiment-figures .caption { text-align: left; }
     .caption { margin-top: 10px; color: #666; font-size: 13.5px; line-height: 1.65; text-align: left; }
-    .insight-box { margin: 22px 0; padding: 14px 18px; border-left: 4px solid #1565c0; border-radius: 0 8px 8px 0; background: #f0f4ff; color: #1a237e; font-size: 15px; line-height: 1.75; }
     .proposition { margin: 24px 0 32px; }
     .proposition-title { margin: 0 0 8px; color: #111; font-size: 17px; font-weight: 700; }
     .formula-block { margin: 16px 0; padding: 16px 12px; overflow-x: auto; border: 1px solid #e4e4e4; border-radius: 8px; background: #fafafa; text-align: center; }
@@ -100,18 +104,32 @@
   </section>
 
   <section id="motivation">
-    <h2>Why Does One Target Fail?</h2>
-    <p>Self-distillation turns feedback into token-level supervision by asking the current policy to learn from a feedback-conditioned version of itself. But using that self-teacher as the same target for every rollout overlooks a crucial distinction: whether the student's behavior succeeded.</p>
-    <div class="figure no-shadow">
-      <img class="wide" src="assets/Figure2.png" alt="Teacher-student discrepancy in SDPO on correct and incorrect rollouts from LiveCodeBench v6.">
-      <p class="caption">Teacher-student discrepancy in SDPO. Direct matching can perturb a correct preference, while the teacher can retain the student's incorrect preference.</p>
-    </div>
-    <p>On correct rollouts, the self-teacher can shift probability away from the student's already-correct choice, so matching it directly risks disrupting successful behavior. On incorrect rollouts, the self-teacher may retain the same wrong preference as the student, providing too little correction toward a better alternative.</p>
-    <div class="insight-box"><strong>Key insight:</strong> preserve behavior on successful rollouts, but apply stronger correction to failed ones. The target should depend on rollout correctness.</div>
-    <div class="figure compact-figure">
-      <img src="assets/apsd_figure1.png" alt="APSD interpolates between student and teacher on correct rollouts and extrapolates beyond the teacher on incorrect rollouts.">
-      <p class="caption">On correct rollouts, the target lies between the student and the self-teacher. On incorrect rollouts, it extends beyond the self-teacher to amplify alternative choices.</p>
-    </div>
+    <h2>Background &amp; Motivation</h2>
+    <p>In <strong>on-policy distillation (OPD)</strong>, the student generates a response and learns from an external teacher's predictions at each token. In <strong>self-distillation policy optimization (SDPO)</strong>, the same model plays both roles. As the teacher, it sees extra feedback, such as a successful response to the same prompt.</p>
+    <figure class="figure comparison">
+      <a href="assets/opd_sdpo.png" aria-label="View the full-size OPD and SDPO comparison">
+        <img class="wide" src="assets/opd_sdpo.png" alt="OPD uses an external teacher. In SDPO, a successful rollout from the student provides context for the self-teacher. Both train on the student's own responses.">
+      </a>
+    </figure>
+    <h3>Should the student always match its self-teacher?</h3>
+    <p>Even with a successful example in context, the self-teacher can give misleading guidance. Two coding examples from LiveCodeBench v6 show how the problem depends on whether the student's solution passed the tests.</p>
+    <figure class="figure no-shadow">
+      <a href="assets/Figure2.png" aria-label="View the full-size LiveCodeBench examples">
+        <img class="wide" src="assets/Figure2.png" alt="Student and self-teacher token probabilities for correct and incorrect solutions on LiveCodeBench v6.">
+      </a>
+    </figure>
+    <p><strong>Correct rollout.</strong> The student assigns 99.94% probability to the correct operator <code>&gt;</code>, but the self-teacher assigns it only 1.43%. Matching the teacher would weaken a choice that already works.</p>
+    <p><strong>Incorrect rollout.</strong> The self-teacher still assigns 98.62% probability to the student's incorrect choice, <code>==</code>. It gives the alternative <code>&gt;=</code> only 1.38%, so direct matching offers little correction.</p>
+  </section>
+
+  <section id="insight">
+    <h2>Key Insight</h2>
+    <p><strong>Rollout correctness tells us how far to move toward the self-teacher.</strong> On a correct rollout, APSD interpolates between the student and the teacher to preserve successful choices. On an incorrect rollout, it extrapolates beyond the teacher to amplify alternatives that the teacher favors more than the student does.</p>
+    <figure class="figure compact-figure">
+      <a href="assets/apsd_figure1.png" aria-label="View the full-size interpolation and extrapolation diagram">
+        <img src="assets/apsd_figure1.png" alt="The green target lies between student and teacher on correct rollouts. The red target extends beyond the teacher on incorrect rollouts.">
+      </a>
+    </figure>
   </section>
 
   <section id="method">
