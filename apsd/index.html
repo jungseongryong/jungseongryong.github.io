@@ -35,7 +35,9 @@
     h3 { margin: 25px 0 8px; color: #111; font-size: 19px; font-weight: 700; }
     p { margin-bottom: 16px; color: #333; line-height: 1.8; }
     p:last-child { margin-bottom: 0; }
-    .takeaway { margin: 0 auto 22px; color: #222; font-size: 19px; font-weight: 600; line-height: 1.55; text-align: center; }
+    #overview { padding: 28px 0 32px; border-bottom: 1px solid #eee; }
+    #overview img { display: block; width: 100%; height: auto; }
+    .takeaway { margin-top: 18px; color: #222; font-size: 19px; line-height: 1.55; text-align: center; text-wrap: balance; }
     .figure { margin: 28px 0; text-align: center; }
     .figure img { max-width: 100%; height: auto; border: 1px solid #e8e8e8; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
     .figure.no-shadow img { border-color: #ddd; border-radius: 4px; box-shadow: none; }
@@ -60,6 +62,7 @@
       .container { padding: 0 20px; }
       section { padding: 34px 0; }
       .takeaway { font-size: 17px; }
+      .figure.compact-figure img { width: 100%; }
       .formula-block { padding: 14px 8px; }
       .experiment-figures { grid-template-columns: 1fr; gap: 14px; }
     }
@@ -84,17 +87,16 @@
 </header>
 
 <main class="container">
+  <figure id="overview">
+    <a href="../images/apsd-thumbnail.png" aria-label="View the full-size APSD diagram">
+      <img src="../images/apsd-thumbnail.png" alt="A successful rollout provides context for the self-teacher. APSD selects a target for each rollout and trains the student with KL divergence.">
+    </a>
+    <figcaption class="takeaway"><strong>APSD adapts self-distillation to rollout correctness</strong>, preserving successful behavior through interpolation and strengthening correction through extrapolation.</figcaption>
+  </figure>
+
   <section id="abstract">
     <h2>Abstract</h2>
     <p>Self-distillation policy optimization provides dense token-level supervision for LLM posttraining through feedback-conditioned self-teachers. However, directly matching the self-teacher can disrupt successful behaviors on correct rollouts while providing insufficient correction on incorrect ones. We propose <strong>Asymmetric Policy Optimization via Self-Distillation (APSD)</strong>, which constructs correctness-dependent targets by mixing student and self-teacher distributions: interpolation preserves successful behaviors on correct rollouts, while extrapolation beyond the self-teacher strengthens correction on incorrect ones. We analyze APSD through divergence decomposition, reverse-KL barycentric geometry, and gradient analysis, highlighting the importance of gradient flow through student-dependent targets. Experiments under reinforcement learning with verifiable rewards and rich feedback show that APSD achieves strong overall performance against reinforcement-learning and self-distillation baselines and matches SDPO performance with 2.6× fewer training steps on average across Qwen3 model scales.</p>
-  </section>
-
-  <section id="overview">
-    <p class="takeaway">APSD adapts the self-distillation target to rollout correctness: preserve successful behavior and push more strongly away from failed behavior.</p>
-    <div class="figure compact-figure">
-      <img src="assets/apsd_figure1.png" alt="APSD interpolates between student and teacher on correct rollouts and extrapolates beyond the teacher on incorrect rollouts.">
-      <p class="caption">APSD interpolates to preserve correct behavior and extrapolates to strengthen correction on incorrect behavior.</p>
-    </div>
   </section>
 
   <section id="motivation">
@@ -106,6 +108,10 @@
     </div>
     <p>On correct rollouts, the self-teacher can shift probability away from the student's already-correct choice, so matching it directly risks disrupting successful behavior. On incorrect rollouts, the self-teacher may retain the same wrong preference as the student, providing too little correction toward a better alternative.</p>
     <div class="insight-box"><strong>Key insight:</strong> preserve behavior on successful rollouts, but apply stronger correction to failed ones. The target should depend on rollout correctness.</div>
+    <div class="figure compact-figure">
+      <img src="assets/apsd_figure1.png" alt="APSD interpolates between student and teacher on correct rollouts and extrapolates beyond the teacher on incorrect rollouts.">
+      <p class="caption">On correct rollouts, the target lies between the student and the self-teacher. On incorrect rollouts, it extends beyond the self-teacher to amplify alternative choices.</p>
+    </div>
   </section>
 
   <section id="method">
